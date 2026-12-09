@@ -1,0 +1,613 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\title[Second-order expansion for intermediate level sets of the 2D DGFF]{A second-order expansion and the $1/\log N$ rate for the size of intermediate level sets of the 2D DGFF on a square}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let $h_N$ be the discrete Gaussian free field on the vertices $\{1,\dots,N-1\}^2$ of the square of side $N$, with zero boundary values, and let $Y_N$ be the number of vertices where $h_N\ge a_N$, normalized as in the scaling limit of Biskup and Louidor. For levels $a_N=\gamma\, g\log N$ with $g=2/\pi$ and $\gamma$ in a compact subset of $(0,\sqrt{2/g})$, which is the range $\lambda<1/\sqrt2$ of the level parameter $\lambda=\gamma\sqrt g/2$, we couple the fields for all $N$ through one continuum Gaussian free field and show that
+\[
+Y_N=F(\gamma)-\frac{F''(\gamma)}{2g\log N}+O_{L^2}\big((\log N)^{-2}\big),
+\]
+uniformly in $\gamma$, where $F$ is a random analytic function and $F(\gamma)$ is almost surely a multiple of the total mass, weighted by a power of the conformal radius, of the Liouville quantum gravity measure of the same continuum field; it has the law of the limiting mass $(\alpha\lambda)^{-1}Z^D_\lambda(D)$ of Biskup and Louidor. The expansion holds to every finite order in $1/\log N$. At the exact level $a_N=2\sqrt g\,\lambda\log N$ the Wasserstein-$1$ and Wasserstein-$2$ distances between the law of $Y_N$ and its limit law are both of exact order $1/\log N$; indeed $\E Y_N=\E F(\gamma)-\E F''(\gamma)/(2g\log N)+O((\log N)^{-2})$ with an explicit $\E F''(\gamma)>0$, and in the coupling $\log N\,(Y_N-F(\gamma))$ converges in $L^2$ to the nonconstant random variable $-\frac{1}{2g}F''(\gamma)$. If only $a_N/\log N$ converges, or if the discrete domains are only admissible approximations of the square, the convergence can be arbitrarily slow. This gives a partial answer to the rate and fluctuation questions in Biskup's Problem~16.2 for one domain and one discretization.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Setting}
+Let $D=(0,1)^2$ and, for an integer $N\ge2$, let $\Lambda_N=D\cap N^{-1}\Z^2$ be the scaled vertex set $\{1,\dots,N-1\}^2/N$. Let $G_N(x,y)$, $x,y\in\Lambda_N$, be the Green function of simple random walk on $N^{-1}\Z^2$ killed on leaving $\Lambda_N$, that is, the expected number of visits to $y$ before exit for the walk started at $x$. The discrete Gaussian free field (DGFF) on $\Lambda_N$ is the centred Gaussian field $h_N$ with covariance $G_N$. Put
+\[
+g=\frac2\pi,\qquad v=v_N=g\log N,\qquad \alpha=\frac2{\sqrt g}.
+\]
+For $\gamma>0$ consider the level $a=\gamma v$, the normalization
+\[
+K_N(\gamma)=\frac{N^2}{\sqrt{\log N}}\,e^{-\gamma^2v/2}=\frac{N^2}{\sqrt{\log N}}\,e^{-a^2/(2g\log N)},
+\]
+and the normalized size of the level set
+\[
+Y_N(\gamma)=K_N(\gamma)^{-1}\,\#\{x\in\Lambda_N:\ h_N(x)\ge \gamma v\}.
+\]
+For $a_N=2\sqrt g\,\lambda\log N$ one has $\gamma=a_N/v=2\lambda/\sqrt g=\alpha\lambda$, and $K_N(\gamma)$ is the normalization of Biskup and Louidor~\cite[(2.4)]{BL19}, \cite[(2.28)]{Bis20}. The condition $\lambda<1/\sqrt2$ is $g\gamma^2<2$, that is, $\gamma<\sqrt{2/g}$.
+
+Biskup and Louidor proved that for $0<\lambda<1$, every $D$ in a class of admissible domains, every sequence $a_N$ with $a_N/\log N\to2\sqrt g\,\lambda$ and every admissible sequence of lattice approximations $D_N$ of $D$, the normalized level-set size converges in law to $(\alpha\lambda)^{-1}Z^D_\lambda(D)$, with uniform integrability~\cite[Theorem~2.1 and Corollary~2.2]{BL19}, \cite[Theorem~2.7 and Corollary~2.9]{Bis20}, and that $Z^D_\lambda$ is a constant multiple of $\psi^D_\lambda(x)\,\mu^{D,\lambda\alpha}_\infty(dx)$, the Liouville quantum gravity measure of parameter $\lambda\alpha$~\cite[Theorem~2.5]{BL19}. This sharpened Daviaud's result that the number of such points in the bulk is $N^{2(1-\lambda^2)+o(1)}$~\cite[Theorem~1.3]{Dav06}. Biskup posed the problem of describing the rate of convergence in~\cite[Corollary~2.9]{Bis20} and of identifying the limit law of the fluctuations~\cite[Problem~16.2]{Bis20}; Biskup and Louidor asked to characterize the limit law of suitably scaled fluctuations and suggested defining all the fields on one probability space with the limiting measure~\cite[Problem~2.7 and the remark after it]{BL19}. Biskup also suggested using one sample of the continuum field to define the DGFF for all $N$~\cite[remark after Problem~16.1]{Bis20}. We follow that suggestion on the square.
+
+\begin{definition}[Finite-element coupling]\label{def:coupling}
+Let $H=H^1_0(D)$ with the inner product $\langle f,k\rangle_\nabla=\frac14\int_D\nabla f\cdot\nabla k$, the normalization of~\cite[Section~2.3]{BL19}, and let $\xi$ be an isonormal Gaussian process on $H$, that is, a centred Gaussian family $\{\xi(f)\}_{f\in H}$, linear in $f$, with $\E\,\xi(f)\xi(k)=\langle f,k\rangle_\nabla$. Cut every square $[i/N,(i+1)/N]\times[j/N,(j+1)/N]$ along its diagonal from the south-west to the north-east corner and let $S_N\subset H$ be the space of continuous functions on $\overline D$ that vanish on $\partial D$ and are affine on every triangle. Put
+\[
+h_N=\sum_i\xi(e_i)\,e_i
+\]
+for an orthonormal basis $(e_i)$ of $(S_N,\langle\cdot,\cdot\rangle_\nabla)$; this does not depend on the basis. By Lemma~\ref{lem:fem} the nodal values $(h_N(x))_{x\in\Lambda_N}$ form a DGFF on $\Lambda_N$, so this defines all the fields $h_N$, $N\ge2$, on one probability space.
+\end{definition}
+
+For $z\in\C$ put
+\[
+M_N(z)=N^{-2}\sum_{x\in\Lambda_N}\exp\Big\{z\,h_N(x)-\frac{z^2v}{2}\Big\},\qquad F_N(z)=\frac{M_N(z)}{\sqrt{2\pi g}\,z}.
+\]
+Let $\Pi^D(x,\cdot)$ be the harmonic measure of $D$ from $x$, let $c_0=(2\gamma_{\mathrm E}+\log8)/\pi$ be the constant in the expansion of the potential kernel of simple random walk (Lemma~\ref{lem:green-bounds}), with $\gamma_{\mathrm E}$ Euler's constant, and put
+\[
+b(x)=c_0+g\int_{\partial D}\Pi^D(x,dz)\log|x-z|=c_0+g\log r_D(x),\qquad x\in D,
+\]
+where $r_D(x)$ is the conformal radius of $D$ from $x$~\cite[(3.26)]{Bis20}, \cite[Section~2.2]{BL19}. By Lemma~\ref{lem:green-asym} below, $G_N(x,x)=g\log N+b(x)+o(1)$ locally uniformly for nodes $x$ in $D$, as in~\cite[Theorem~1.17]{Bis20} for admissible approximations. For a compact set $J\subset\R$ and $\rho>0$ write $U_\rho(J)=\{z\in\C:\dist(z,J)<\rho\}$.
+
+\subsection{Results}
+
+\begin{theorem}[The limiting analytic mass]\label{thm:limit}
+Let $J\subset(0,\sqrt{2/g})$ be compact. There are $\rho>0$, $\eta>0$ and a random function $F$, holomorphic on $U=U_\rho(J)$ and measurable with respect to $\xi$, such that for every $k\ge0$ there is $C_k<\infty$ with
+\[
+\E\sup_{z\in U}\big|F_N^{(k)}(z)-F^{(k)}(z)\big|^2\le C_kN^{-2\eta}\qquad(N\ge2).
+\]
+Moreover:
+\begin{enumerate}
+\item[(a)] $\E F(z)=\dfrac{1}{\sqrt{2\pi g}\,z}\displaystyle\int_De^{z^2b(x)/2}\,dx$ for $z\in U$;
+\item[(b)] for $\gamma\in J$, $F(\gamma)\ge0$ and $F(\gamma)$ has the law of $(\alpha\lambda)^{-1}Z^D_\lambda(D)$, where $\lambda=\gamma/\alpha=\gamma\sqrt g/2$ and $Z^D_\lambda$ is the measure of~\cite[Theorem~2.1]{BL19}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Expansion in $1/\log N$]\label{thm:main}
+Let $J\subset(0,\sqrt{2/g})$ be compact and let $F$ be as in Theorem~\ref{thm:limit}. For every integer $k\ge0$ there is $C_k<\infty$ such that for all $N\ge2$ and all $\gamma\in J$,
+\[
+\Big\|\,Y_N(\gamma)-\sum_{j=0}^{k}\frac{(-1)^j}{2^j\,j!\,v_N^{\,j}}\,F^{(2j)}(\gamma)\Big\|_{L^2}\le C_k\,v_N^{-k-1}.
+\]
+In particular $Y_N(\gamma)=F(\gamma)-F''(\gamma)/(2v_N)+O_{L^2}(v_N^{-2})$ uniformly in $\gamma\in J$.
+\end{theorem}
+
+\begin{remark}[Intrinsic form]\label{rem:intrinsic-form}
+The proof gives $\big\|Y_N(\gamma)-\sum_{j=0}^k\frac{(-1)^j}{2^jj!\,v_N^j}F_N^{(2j)}(\gamma)\big\|_{L^2}\le C_kv_N^{-k-1}$, where $F_N$ is a functional of $h_N$ only; this statement does not involve the coupling, which enters only through $\|F_N^{(j)}(\gamma)-F^{(j)}(\gamma)\|_{L^2}=O(N^{-\eta})$ (Theorem~\ref{thm:limit}).
+\end{remark}
+
+Since the bound is uniform in $\gamma\in J$, it applies to any sequence of levels with $a_N/v_N\in J$, with $\gamma=\gamma_N=a_N/v_N$ on the right.
+
+\begin{corollary}[Exact levels]\label{cor:exact}
+Let $0<\lambda<1/\sqrt2$, $a_N=2\sqrt g\,\lambda\log N$ and $\gamma=\alpha\lambda$, so that $Y_N(\gamma)=K_N^{-1}\#\{x:h_N(x)\ge a_N\}$ is the normalized level-set size of~\cite[Corollary~2.9]{Bis20} for the box $\{1,\dots,N-1\}^2$ (which is not admissible in the sense of~\cite[Definition~1.16]{Bis20}; see Remark~\ref{rem:admissible} for the admissible box $\{2,\dots,N-2\}^2$). Then:
+\begin{enumerate}
+\item[(i)] $v_N\big(Y_N(\gamma)-F(\gamma)\big)\to-\frac12F''(\gamma)$ in $L^2$;
+\item[(ii)] $\E Y_N(\gamma)=\E F(\gamma)-\E F''(\gamma)/(2v_N)+O(v_N^{-2})$, where
+\[
+\E F''(\gamma)=\frac{1}{\sqrt{2\pi g}\,\gamma}\int_De^{\gamma^2b(x)/2}\Big(\gamma^2b(x)^2-b(x)+\frac{2}{\gamma^2}\Big)dx\in(0,\infty);
+\]
+\item[(iii)] with $W_p$ the Wasserstein-$p$ distance between the law of $Y_N(\gamma)$ and the law of $F(\gamma)$, which is the law of $(\alpha\lambda)^{-1}Z^D_\lambda(D)$,
+\[
+\tfrac12\E F''(\gamma)\le\liminf_{N\to\infty}v_NW_1\le\limsup_{N\to\infty}v_NW_1\le\tfrac12\E|F''(\gamma)|,\qquad
+\limsup_{N\to\infty}v_NW_2\le\tfrac12\|F''(\gamma)\|_{L^2},
+\]
+and $W_1\le W_2$; thus $W_1$ and $W_2$ are both of exact order $1/\log N$;
+\item[(iv)] $F''(\gamma)$ is not almost surely constant.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Admissible box]\label{rem:admissible}
+Let $D'_N=\{2,\dots,N-2\}^2$, which is an admissible approximation of $D$. Its level-set count normalized by $K_N(\gamma)$ has the law of $A_NY_{N-2}(\gamma'_N)$ with $A_N$ as in~\eqref{eq:AN}, $\rho=1-2/N$ and $\gamma'_N=a_N/v_{N-2}$, so $A_N=1+O(1/N)$ and $\gamma'_N-\gamma=O(1/(Nv_N))$. Hence Theorem~\ref{thm:main} (with $h^{D'_N}$ realized as the translate of $h_{N-2}$) and Corollary~\ref{cor:exact}(ii)--(iv) hold verbatim for $D'_N$, with the same $F$ and error terms of the same order. Indeed, $\log\rho=O(1/N)$ and $v_N/v_{N-2}=1+O(1/(Nv_N))$ in~\eqref{eq:AN}; Theorem~\ref{thm:main} at scale $N-2$ on a compact neighbourhood $J'$ of $J$ in $(0,\sqrt{2/g})$ (which gives the same $F$ on $J$, both being $L^2$-limits of $F_N$), together with $\E\sup_{U}|F^{(2j+1)}|^2<\infty$ and $|v_{N-2}^{-j}-v_N^{-j}|\le C/(Nv_N^{j+1})$, changes the expansion only by $O_{L^2}(1/N)$.
+\end{remark}
+
+\begin{proposition}[No uniform rate]\label{prop:slow}
+Let $r_N>0$ with $r_N\to0$.
+\begin{enumerate}
+\item[(a)] Let $0<\gamma<\sqrt{2/g}$. There are $\gamma_N\to\gamma$ with $|\gamma_N-\gamma|\le\max(r_N,1/v_N)^{1/4}$, so that $a_N=\gamma_Nv_N$ satisfies $a_N/\log N\to2\sqrt g\,\lambda$, such that $W_1\big(Y_N(\gamma_N),F(\gamma)\big)/r_N\to\infty$.
+\item[(b)] Let $0<\lambda<1/\sqrt2$, $\gamma=\alpha\lambda$ and $a_N=2\sqrt g\,\lambda\log N$. There are admissible lattice approximations $D_N$ of $D$ in the sense of~\cite[Definition~1.16]{Bis20} (equivalently \cite[(2.1)--(2.2)]{BL19}) such that, with $h^{D_N}$ the DGFF on $D_N$,
+\[
+\frac{1}{r_N}\,W_1\Big(K_N(\gamma)^{-1}\#\{x\in D_N:h^{D_N}_x\ge a_N\},\ (\alpha\lambda)^{-1}Z^D_\lambda(D)\Big)\to\infty .
+\]
+\end{enumerate}
+\end{proposition}
+
+So a rate in Corollary~2.9 of~\cite{Bis20} requires fixing both the level sequence and the discretization; Theorem~\ref{thm:main} and Corollary~\ref{cor:exact} give it for the exact level and the canonical discretization of the square, the box $\{1,\dots,N-1\}^2$ (or the admissible box $\{2,\dots,N-2\}^2$, Remark~\ref{rem:admissible}).
+
+The limit $F(\gamma)$ is the Liouville quantum gravity mass of the same continuum field. For $j\ge1$ put $n_j=\dim S_{2^j}=(2^j-1)^2$. Since $S_2\subset S_4\subset\cdots$ (Lemma~\ref{lem:nested}) and $\bigcup_jS_{2^j}$ is dense in $H$ (see the proof of Proposition~\ref{prop:pathwise}), there is an orthonormal basis $(f_k)_{k\ge1}$ of $H$ such that $f_1,\dots,f_{n_j}$ is a basis of $S_{2^j}$ for every $j$. With $X_k=\xi(f_k)$, which are i.i.d.\ standard normal, let $\mu^{D,\beta}_n$ and $\mu^{D,\beta}_\infty$ be the measures of~\cite[(2.15)--(2.17)]{BL19}.
+
+\begin{proposition}[Pathwise identification]\label{prop:pathwise}
+Let $J\subset(0,\sqrt{2/g})$ be compact and $F$ as in Theorem~\ref{thm:limit}. For every $\gamma\in J$, with $\lambda=\gamma/\alpha$,
+\[
+F(\gamma)=(\alpha\lambda)^{-1}c\int_D\psi^D_\lambda(x)\,\mu^{D,\lambda\alpha}_\infty(dx)\quad\text{almost surely},\qquad c=\frac{e^{2c_0\lambda^2/g}}{\sqrt{2\pi g}},
+\]
+where $\psi^D_\lambda=r_D^{2\lambda^2}$ is as in~\cite[(2.10)]{BL19}, and $c$ is the constant of~\cite[(2.11)]{BL19}.
+\end{proposition}
+
+By Shamov's uniqueness theorem~\cite[Corollary~5]{Sha16}, approximation-based constructions of the subcritical chaos of $\xi$ yield the same limit, so $\mu^{D,\lambda\alpha}_\infty$ is the Gaussian multiplicative chaos of $\xi$ and does not depend on the chosen basis. Since $F$ is continuous, $F|_J$ is a continuous version of the process $\gamma\mapsto(\alpha\lambda)^{-1}c\int_D\psi^D_\lambda\,d\mu^{D,\lambda\alpha}_\infty$, and the fluctuation limit $-F''(\gamma)/(2g)$ of Corollary~\ref{cor:exact}(i) is the second derivative in $\gamma$ of this version. Thus all the fields $h_N$ live on the probability space of the limiting LQG measure, which is the formulation proposed in~\cite[Problem~2.7]{BL19} and in the remark following~\cite[Problem~16.1]{Bis20}.
+
+\begin{remark}[What is intrinsic]\label{rem:intrinsic}
+Statement (i) of Corollary~\ref{cor:exact} is a statement in the coupling of Definition~\ref{def:coupling}; it answers the fluctuation question of~\cite[Problem~16.2]{Bis20} relative to this coupling, which is the coupling suggested in the remark following~\cite[Problem~16.1]{Bis20} and~\cite[after Problem~2.7]{BL19}, and not intrinsically; by Proposition~\ref{prop:pathwise}, in this coupling $F(\gamma)$ is almost surely the LQG mass of the same field $\xi$. The statements that do not depend on the coupling are (ii), (iii) and (iv): the mean expansion with an explicit nonzero coefficient, the exact order of the Wasserstein distances, and the fact that the second-order term is genuinely random; and the intrinsic form of Theorem~\ref{thm:main} in Remark~\ref{rem:intrinsic-form}, which expresses $Y_N(\gamma)$ to every order in $1/\log N$ through the exponential masses of $h_N$ itself. The joint law of $(F(\gamma),F''(\gamma))$ is that of two measurable functionals of the single continuum field $\xi$.
+\end{remark}
+
+\begin{remark}[Several levels at once]\label{rem:joint}
+For every $\gamma\in(0,\sqrt{2/g})$, Theorem~\ref{thm:main} applied with any compact $J\ni\gamma$ gives $Y_N(\gamma)\to F(\gamma)$ in $L^2$, where $F$ is one random analytic function of $\xi$ on a complex neighbourhood of $(0,\sqrt{2/g})$. (For two compact sets the two functions of Theorem~\ref{thm:limit} agree almost surely on the intersection of their domains, both being $L^2$-limits of $F_N$ and continuous; an exhaustion of $(0,\sqrt{2/g})$ by compact intervals gives one $F$.) By Proposition~\ref{prop:pathwise}, each $F(\gamma)$ is almost surely the LQG mass of parameter $\lambda\alpha=\gamma$ of the same field $\xi$. For $\lambda<1/\sqrt2$ and for the total sizes only, this gives a joint limit and identifies all the limits as LQG masses of one continuum field, as asked in~\cite[Problem~16.1]{Bis20}; the point measures of that problem and the range $1/\sqrt2\le\lambda<1$ are not treated.
+\end{remark}
+
+\subsection{Relation to earlier work}
+The convergence in law of $Y_N$ at levels $a_N\sim2\sqrt g\,\lambda\log N$, for all $0<\lambda<1$, all admissible domains and all admissible discretizations, is due to Biskup and Louidor~\cite[Corollary~2.2]{BL19}; it contains no rate and no description of the fluctuations, and these are posed as~\cite[Problem~2.7]{BL19} and~\cite[Problem~16.2]{Bis20}. Their proof for $\lambda<1/\sqrt2$ rests on first and second moments~\cite[Section~3]{BL19}, and the constant in their first-moment asymptotics~\cite[Lemma~3.10]{Bis20} agrees with Theorem~\ref{thm:limit}(a) (Remark~\ref{rem:constants}). Junnila, Lambert and Webb proved, for a general class of log-correlated fields and in the whole subcritical phase, that the normalized volume of thick points and the exponential measure have the same limit~\cite{JLW24}; this is a first-order statement. Aïdékon, Hu and Shi determined the polynomial exponent of upward deviations of the level-set size of the DGFF on a square~\cite[Theorem~4.1]{AHS19}; deviations are not treated here. The realization of the DGFF as the projection of the continuum Gaussian free field onto piecewise linear functions, including the case of the square grid cut into triangles, is in Sheffield's survey~\cite[Section~4.3]{She07}. Proposition~\ref{prop:cross} is the finite-element analogue of the standard $L^2$-phase convergence of (complex) multiplicative chaos approximations; see~\cite{LRV15,Lac22} and, for uniqueness,~\cite{Sha16}.
+
+What is new is the following. Theorems~\ref{thm:limit} and~\ref{thm:main} give, on the square with its canonical discretization, the box $\{1,\dots,N-1\}^2$ (or the admissible box $\{2,\dots,N-2\}^2$, Remark~\ref{rem:admissible}), and for $\lambda<1/\sqrt2$, an expansion of the normalized level-set size to every order in $1/\log N$ around the limit, in an explicit coupling of all the fields with one continuum field, with error bounds in $L^2$ uniform in the level parameter. The leading correction $-F''(\gamma)/(2g\log N)$ is a nonconstant random variable (Corollary~\ref{cor:exact}(iv)), its mean is explicit and strictly positive, and as a consequence the intrinsic Wasserstein-$1$ and Wasserstein-$2$ distances to the limit law of Biskup and Louidor are of exact order $1/\log N$ (the lower bound uses only first moments; the upper bound uses the coupling). Proposition~\ref{prop:pathwise} identifies $F(\gamma)$ almost surely with the LQG mass of the same continuum field, so that all the fields live on the probability space of the limiting LQG measure, as proposed in~\cite[Problem~2.7]{BL19}. Proposition~\ref{prop:slow} shows that no rate holds under the weaker hypotheses of~\cite[Corollary~2.9]{Bis20}, so that the exact level and the fixed discretization are needed for the rate question to have an answer. We do not treat other domains, other discretizations, the point measures, the range $1/\sqrt2\le\lambda<1$, or deviations; see the open problems at the end.
+
+\subsection{Method}
+The count $\#\{x:h_N(x)\ge a\}$ is sandwiched between two smoothed step functions summed over $x$, as in Esseen's smoothing method~\cite{Ess45}, and each is written by bilateral Laplace inversion as a Gaussian average of $F_N(\gamma+it)$ over $t$ with variance $1/v_N$ (Lemma~\ref{lem:inversion}). Large $|t|$ are controlled by a second-moment estimate (Lemma~\ref{lem:highfreq}); small $|t|$ give the expansion by Taylor's formula and the Gaussian moments. The convergence $F_N\to F$ with a polynomial rate (Proposition~\ref{prop:cross}) uses the finite-element coupling, in which the coarse field is the orthogonal projection of the fine one and the cross-covariances are interpolations of the coarse Green function (Lemma~\ref{lem:nested}), together with quantitative Green function asymptotics (Lemma~\ref{lem:green-asym}). Nondegeneracy uses Cameron--Martin shifts~\cite{CM44}.
+
+\section{The finite-element coupling}\label{sec:fem}
+
+Write $\phi_x\in S_N$ for the hat function of the node $x\in\Lambda_N$ ($\phi_x(x)=1$, $\phi_x(y)=0$ for the other nodes $y$, including boundary nodes) and $A_N=(\langle\phi_x,\phi_y\rangle_\nabla)_{x,y\in\Lambda_N}$ for the stiffness matrix. Let $P_N$ be the transition matrix of simple random walk on $N^{-1}\Z^2$ restricted to $\Lambda_N$, so that $G_N=(I-P_N)^{-1}$.
+
+\begin{lemma}\label{lem:fem}
+$A_N=I-P_N$. Consequently $\Cov(h_N(x),h_N(y))=G_N(x,y)$ for $x,y\in\Lambda_N$, and $h_N(x)=\xi(k^N_x)$, where $k^N_x=\sum_yG_N(x,y)\phi_y\in S_N$ satisfies $\langle f,k^N_x\rangle_\nabla=f(x)$ for $f\in S_N$.
+\end{lemma}
+
+\begin{proof}
+On a right isosceles triangle with legs of length $1/N$ along the axes, an affine $f$ has gradient $N(\delta_1,\delta_2)$, where $\delta_1,\delta_2$ are the differences of $f$ along the two legs, and the area is $1/(2N^2)$; hence $\int|\nabla f|^2=\frac12(\delta_1^2+\delta_2^2)$ over the triangle. Each of the two triangles of a mesh square has two of the four sides of the square as legs, and each side of the square is a leg of exactly one of them. Every horizontal or vertical edge of the grid that is not contained in $\partial D$ lies in exactly two mesh squares, and edges contained in $\partial D$ join two boundary nodes, where $f=0$. Summing,
+\[
+\int_D|\nabla f|^2=\sum_{\{u,w\}}(f(u)-f(w))^2,
+\]
+the sum over unoriented nearest-neighbour pairs of nodes of $\overline D\cap N^{-1}\Z^2$, the diagonal edges carrying weight zero. With $f=\sum_xf(x)\phi_x$ and boundary values zero, the right side equals $4\sum_{x}f(x)\big(f(x)-\frac14\sum_{w\sim x}f(w)\big)=4f^{\mathsf T}(I-P_N)f$, so $\langle f,f\rangle_\nabla=f^{\mathsf T}(I-P_N)f$ and $A_N=I-P_N$. For $f\in S_N$, $\langle f,k^N_x\rangle_\nabla=\sum_{y,w}f(w)(A_N)_{wy}G_N(x,y)=f(x)$. Expanding $k^N_x$ in the basis gives $h_N(x)=\sum_i\xi(e_i)e_i(x)=\sum_i\xi(e_i)\langle e_i,k_x^N\rangle_\nabla=\xi(k^N_x)$, and $\Cov(h_N(x),h_N(y))=\langle k^N_x,k^N_y\rangle_\nabla=k^N_x(y)=G_N(x,y)$.
+\end{proof}
+
+This is the square-grid case of the observation in~\cite[Section~4.3]{She07} that, for a triangulation, the projection of the continuum field onto piecewise linear functions is a discrete Gaussian field whose edge weights are $(\cot\theta_1+\cot\theta_2)/2$; for right isosceles triangles the diagonal weights vanish.
+
+\begin{lemma}\label{lem:nested}
+Let $m=kN$ with an integer $k\ge1$. Then $S_N\subset S_m$, the field $h_m-h_N$ is independent of $h_N$, and for $x\in\Lambda_N$, $y\in\Lambda_m$,
+\[
+\Cov(h_N(x),h_m(y))=k^N_x(y)=\sum_{w}\beta_w(y)\,G_N(x,w),
+\]
+where the sum runs over the vertices $w$ of a triangle of the coarse mesh containing $y$, $\beta_w(y)\ge0$ are the barycentric coordinates of $y$ in it, $\sum_w\beta_w(y)=1$, and $G_N(x,w)=0$ for $w\in\partial D$.
+\end{lemma}
+
+\begin{proof}
+A coarse triangle is a union of fine triangles: the coarse diagonal through a coarse square passes through the south-west and north-east corners of the $k$ fine squares on it and coincides with their diagonals, and every other fine square lies on one side of it. So coarse piecewise affine functions are fine piecewise affine, and $S_N\subset S_m$ for every integer $k$. Choosing an orthonormal basis of $S_m$ that extends one of $S_N$, $h_m=h_N+\sum_j\xi(e'_j)e'_j$ with $e'_j\perp S_N$, and the two parts are independent since $\xi$ is isonormal. By Lemma~\ref{lem:fem} on both meshes, $\Cov(h_N(x),h_m(y))=\langle k^N_x,k^m_y\rangle_\nabla=k^N_x(y)$, because $k^N_x\in S_m$. Finally $k^N_x$ is affine on coarse triangles with nodal values $G_N(x,\cdot)$.
+\end{proof}
+
+\begin{lemma}\label{lem:ritz}
+Let $f\in C_c^\infty(D)$ and let $\Pi_Nf$ be the $\langle\cdot,\cdot\rangle_\nabla$-orthogonal projection of $f$ onto $S_N$. Then $\max_{x\in\Lambda_N}|\Pi_Nf(x)-f(x)|\le C_f/N$.
+\end{lemma}
+
+\begin{proof}
+Let $c=(\Pi_Nf(x))_{x\in\Lambda_N}$ and $\ell_x=\langle f,\phi_x\rangle_\nabla=-\frac14\int\phi_x\Delta f$, so that $A_Nc=\ell$. The support of $\phi_x$ consists of six mesh triangles of area $1/(2N^2)$ with $x$ as a vertex, so $\int\phi_x=N^{-2}$, and the support has diameter at most $2\sqrt2/N$; hence $\ell_x=-\frac14N^{-2}\Delta f(x)+O(N^{-3})$. By Taylor's formula $((I-P_N)f)(x)=-\frac14N^{-2}\Delta f(x)+O(N^{-4})$. Thus $r=A_N(c-f|_{\Lambda_N})$ satisfies $\max|r|\le CN^{-3}$, and $|c-f|(x)=|(G_Nr)(x)|\le\max|r|\,\E^x\tau\le CN^{-1}$, where $\tau$ is the exit time from $\Lambda_N$ and $\E^x\tau\le N^2/2$ by optional stopping for the martingale $|S_n-(\frac12,\frac12)|^2-n/N^2$.
+\end{proof}
+
+\begin{remark}[Numerical check]\label{rem:num-fem}
+The script \texttt{code/fem\_check.py} assembles the stiffness matrix triangle by triangle and confirms $A_N=I-P_N$ for $N\in\{3,4,6,8,12\}$, and for $(N,m)\in\{(3,6),(4,12),(3,9),(5,10),(4,16),(6,18)\}$ it confirms $R^{\mathsf T}A_mR=A_N$ for the prolongation $R$, the covariance identities of Lemma~\ref{lem:nested} and positive semidefiniteness of $G_m-RG_NR^{\mathsf T}$, all to within $10^{-14}$ (output in \texttt{data/fem\_check.tsv}).
+\end{remark}
+
+\section{Green function estimates}\label{sec:green}
+
+Write $d(x)=\dist(x,\partial D)$. For $x\in D$ let $q_x$ be the harmonic function on $D$, continuous on $\overline D$, with boundary values $q_x(w)=g\log|w-x|$ on $\partial D$, and put
+\[
+K(x,w)=q_x(w)-g\log|w-x|,\qquad w\in\overline D\setminus\{x\}.
+\]
+Then $b(x)=c_0+q_x(x)$, and $K(x,\cdot)$ vanishes on $\partial D$; $K$ is the continuum Dirichlet Green function in the normalization of~\cite[(1.30)]{Bis20}.
+
+\begin{lemma}\label{lem:green-bounds}
+There is $C$ such that for all $N\ge2$ and $x,y\in\Lambda_N$,
+\[
+0\le G_N(x,y)\le g\log\frac{N}{1+N|x-y|}+C,\qquad G_N(x,x)\le g\log N+C .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathfrak a$ be the potential kernel of simple random walk on $\Z^2$, so that $\mathfrak a(0)=0$ and
+\[
+\mathfrak a(z)=g\log|z|+c_0+O(|z|^{-2}),\qquad z\ne0,
+\]
+by~\cite[Lemma~1.21]{Bis20}; the value $c_0=(2\gamma_{\mathrm E}+\log 8)/\pi$ is~\cite[Theorem~4.4.4]{LL10}. By~\cite[Lemma~1.19]{Bis20}, in lattice units,
+\begin{equation}\label{eq:pot}
+G_N(x,y)=\E^{x}\big[\mathfrak a(N(S_\tau-y))\big]-\mathfrak a(N(x-y)),
+\end{equation}
+where $S$ is the walk on $N^{-1}\Z^2$ started at $x$ and $S_\tau\in\partial D$ is its exit point. Since $|S_\tau-y|\le\sqrt2$, the first term is at most $g\log N+C$, and $\mathfrak a(N(x-y))\ge g\log(1+N|x-y|)-C$.
+\end{proof}
+
+\begin{lemma}\label{lem:regular}
+$q_x\in C^\infty(\overline D)$, $q_x(w)=q_w(x)$ and $K(x,w)=K(w,x)$ for $x\ne w$ in $D$, and for $1\le k\le4$
+\[
+|q_x(w)|\le C(1+|\log d(x)|),\qquad |\partial^k_wq_x(w)|\le C\,d(x)^{-k}(1+|\log d(x)|),\qquad w\in\overline D.
+\]
+Consequently, if $x,x',w,w'\in D$ have distance at least $\delta\in(0,\frac12]$ from $\partial D$, $|x-w|\ge r$ and $|x-x'|+|w-w'|\le r/2$, then
+\[
+|b(x)-b(x')|\le C|x-x'|\,\delta^{-1}|\log\delta|,\qquad |K(x,w)-K(x',w')|\le C\big(|x-x'|+|w-w'|\big)\big(\delta^{-1}|\log\delta|+r^{-1}\big).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\delta=d(x)$. On $\partial D$ the boundary values satisfy $\delta\le|w-x|\le\sqrt2$, so the maximum principle gives the bound on $q_x$. If $d(w)\ge\delta/4$, the disc $B(w,\delta/4)$ lies in $D$, $q_x$ is harmonic there, and differentiating the Poisson integral over $\partial B(w,\delta/4)$ gives $|\partial^kq_x(w)|\le C_k\delta^{-k}\sup|q_x|$. Suppose $d(w)<\delta/4$, so that $|w-x|\ge3\delta/4$. Extend $K(x,\cdot)$ to $\R^2$ by odd reflection in the four lines containing the sides of $D$, repeated, writing $\tilde K(p)=\pm K(x,\pi(p))$ with $\pi:\R^2\to\overline D$ the folding map, which is $1$-Lipschitz in each coordinate and hence in the Euclidean norm. By the Schwarz reflection principle, applied first across one line and then across a perpendicular one (at a corner the second reflection is across an open segment that contains the corner), $\tilde K$ is harmonic off the orbit of $x$ under the reflection group. The orbit points other than $x$ are at distance at least $\delta$ from $\overline D$. For $p\in B(w,\delta/16)$ we have $|\pi(p)-w|\le|p-w|<\delta/16$, so $|\pi(p)-x|>\delta/2$ and $|\tilde K(p)|\le\sup\{|K(x,w')|:w'\in\overline D,\ |w'-x|\ge\delta/2\}\le C(1+|\log\delta|)$. Hence $\tilde K$ is harmonic on $B(w,\delta/16)$ with this bound, and $|\partial^kK(x,\cdot)(w)|\le C\delta^{-k}(1+|\log\delta|)$. Adding $g\log|\cdot-x|$, whose $k$-th derivatives at $w$ are $O(\delta^{-k})$, proves the derivative bounds and $q_x\in C^\infty(\overline D)$, since $q_x=\tilde K+g\log|\cdot-x|$ near every boundary point.
+
+Symmetry of $K$ follows from Lemma~\ref{lem:green-asym} below (whose proof does not use it): for fixed $x\ne w$ in $D$ and nodes $x_N\to x$, $w_N\to w$, the symmetric quantity $G_N(x_N,w_N)$ converges to $K(w,x)$ and, exchanging roles, to $K(x,w)$, using continuity of $K$ off the diagonal. Then $q_x(w)=q_w(x)$. For the increments, $b(x)-b(x')=\big(q_x(x)-q_x(x')\big)+\big(q_{x'}(x)-q_{x'}(x')\big)$, using $q_x(x')=q_{x'}(x)$, and each bracket is an increment of one function $q_y$ along a segment in the convex set $\overline D$, bounded by the derivative bound with $d(y)\ge\delta$. Likewise $K(x,w)-K(x',w')=\big(K(x,w)-K(x,w')\big)+\big(K(w',x)-K(w',x')\big)$ by symmetry, and the logarithmic part changes by at most $2g(|x-x'|+|w-w'|)/r$.
+\end{proof}
+
+\begin{lemma}\label{lem:green-asym}
+Put $E_N(\delta)=(N\delta)^{-2}+N^{-2}\delta^{-4}(1+|\log\delta|)$. There is $C$ such that for $x,y\in\Lambda_N$ with $Nd(x)\ge1$ and $Nd(y)\ge1$,
+\[
+\begin{aligned}
+|G_N(x,x)-g\log N-b(x)|&\le CE_N(d(x)),\\
+|G_N(x,y)-K(y,x)|&\le C\big(E_N(d(y))+(N|x-y|)^{-2}\big)\qquad(x\ne y).
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+In~\eqref{eq:pot}, $N|S_\tau-y|\ge Nd(y)\ge1$, so $\mathfrak a(N(S_\tau-y))=g\log N+c_0+q_y(S_\tau)+O((Nd(y))^{-2})$, because $q_y=g\log|\cdot-y|$ on $\partial D$. Let $\varphi(x')=\E^{x'}[q_y(S_\tau)]$, the discrete harmonic extension of $q_y$ from the boundary nodes, and $\psi=q_y$ on all nodes of $\overline D\cap N^{-1}\Z^2$, and write $\bar P$ for the averaging operator over the four neighbours including boundary nodes. For $x'\in\Lambda_N$ the four neighbours lie in $\overline D$, and Taylor's formula to fourth order together with $\Delta q_y=0$ gives
+\[
+|(\bar P\psi-\psi)(x')|=\Big|\frac14\sum_{\pm,i}\big(q_y(x'\pm e_i/N)-q_y(x')\big)\Big|\le CN^{-4}\sup_{\overline D}|\partial^4q_y|\le CN^{-4}d(y)^{-4}(1+|\log d(y)|)
+\]
+by Lemma~\ref{lem:regular}. Since $\varphi-\psi$ vanishes at the boundary nodes and $\bar P\varphi=\varphi$ on $\Lambda_N$, we have $(I-P_N)(\varphi-\psi)=(I-\bar P)(\varphi-\psi)=\bar P\psi-\psi$ on $\Lambda_N$, so $|\varphi-\psi|(x)\le\E^x\tau\cdot CN^{-4}d(y)^{-4}(1+|\log d(y)|)\le CN^{-2}d(y)^{-4}(1+|\log d(y)|)$, with $\E^x\tau\le N^2/2$ as in the proof of Lemma~\ref{lem:ritz}. Hence $\E^x[\mathfrak a(N(S_\tau-y))]=g\log N+c_0+q_y(x)+O(E_N(d(y)))$. For $x=y$ the second term of~\eqref{eq:pot} vanishes, which gives the first claim; for $x\ne y$, $\mathfrak a(N(x-y))=g\log N+g\log|x-y|+c_0+O((N|x-y|)^{-2})$, which gives the second.
+\end{proof}
+
+\begin{remark}[Numerical check]\label{rem:num-green}
+At the centre $c=(\frac12,\frac12)$ the conformal radius of $D$ is $4\sqrt\pi/\Gamma(\frac14)^2=0.5393526\ldots$ (from the Schwarz--Christoffel map), so $b(c)=c_0+g\log r_D(c)=0.6363337\ldots$. The script \texttt{code/green\_center.py} computes $G_N(c,c)-g\log N$ exactly in the sine basis for $N=16,32,\dots,4096$; the difference from $b(c)$ is $-1.05\times10^{-3}$ at $N=16$ and $-1.59\times10^{-8}$ at $N=4096$, and $N^2$ times the difference equals $-0.2661$ for $N\ge128$, consistent with Lemma~\ref{lem:green-asym} (output in \texttt{data/green\_center.tsv}). The Schwarz--Christoffel value is checked in \texttt{code/identities.py}.
+\end{remark}
+
+\section{Exponential masses}\label{sec:masses}
+
+Fix a compact $J\subset(0,\sqrt{2/g})$ and choose $\rho_0>0$ so that every $z\in\overline{U_{3\rho_0}(J)}$ satisfies $\Re(z^2)\ge c_*>0$ and $g|z|^2\le s<2$; this is possible since $J$ is compact and $g\gamma^2<2$, $\gamma>0$ on $J$. Write $U'=U_{3\rho_0}(J)$. For $x\in\Lambda_N$ put $d_N(x)=G_N(x,x)-v_N$; by Lemma~\ref{lem:green-bounds}, $d_N(x)\le C$.
+
+\begin{lemma}\label{lem:second}
+$\sup_{N\ge2}\sup_{z\in U'}\E|M_N(z)|^2<\infty$.
+\end{lemma}
+
+\begin{proof}
+For jointly Gaussian centred real $X,Y$,
+\[
+\E e^{zX+\bar zY}=\exp\big\{\tfrac12z^2\Var X+\tfrac12\bar z^2\Var Y+|z|^2\Cov(X,Y)\big\}.
+\]
+Hence
+\begin{equation}\label{eq:pair}
+\Big|\E\Big[e^{zh_N(x)-z^2v/2}\,\overline{e^{zh_N(y)-z^2v/2}}\Big]\Big|=\exp\Big\{\tfrac12\Re(z^2)\big(d_N(x)+d_N(y)\big)+|z|^2G_N(x,y)\Big\}.
+\end{equation}
+With $\Re(z^2)>0$, $d_N\le C$ and Lemma~\ref{lem:green-bounds} this is at most $C(N/(1+N|x-y|))^{s}$. Summing, $\E|M_N(z)|^2\le CN^{-4}\sum_{x,y}(N/(1+N|x-y|))^s\le CN^{-2}\sum_{r=0}^{2N}(r+1)(N/(1+r))^s\le C$, since $s<2$.
+\end{proof}
+
+\begin{proposition}\label{prop:cross}
+There are $C$ and $\eta>0$ such that for all $N\ge2$, all integers $k\ge1$ and all $z\in U'$,
+\[
+\E|M_N(z)-M_{kN}(z)|^2\le CN^{-2\eta}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $m=kN$. For $x\in D$ let $x_N=\lfloor Nx\rfloor/N$ be the lower-left corner of the mesh square containing $x$ (coordinatewise integer part), and put $\Phi_N(x)=\exp\{zh_N(x_N)-z^2v_N/2\}$ if $x_N\in\Lambda_N$ and $\Phi_N(x)=0$ otherwise. Each node of $\Lambda_N$ is the lower-left corner of exactly one mesh square in $D$, so $M_N(z)=\int_D\Phi_N(x)\,dx$, and likewise for $m$. Hence
+\[
+\E|M_N-M_m|^2=\int_D\int_D\big(I_{NN}-I_{Nm}-I_{mN}+I_{mm}\big)(x,y)\,dx\,dy,\qquad I_{nn'}(x,y)=\E\big[\Phi_n(x)\overline{\Phi_{n'}(y)}\big].
+\]
+By the Gaussian formula, $I_{nn'}(x,y)=\exp\{\frac12z^2d_n(x_n)+\frac12\bar z^2d_{n'}(y_{n'})+|z|^2C_{nn'}(x,y)\}$ when both nodes are interior, with $C_{nn'}(x,y)=\Cov(h_n(x_n),h_{n'}(y_{n'}))$, and $I_{nn'}=0$ otherwise. By Lemma~\ref{lem:nested}, $C_{Nm}(x,y)=\sum_w\beta_w(y_m)G_N(x_N,w)$ with coarse nodes $w$ within $\sqrt2/N$ of $y_m$, and similarly for $C_{mN}$; $C_{NN}$ and $C_{mm}$ are Green function values.
+
+\emph{A uniform bound.} We claim $|I_{nn'}(x,y)|\le C|x-y|^{-s}$ for $n,n'\in\{N,m\}$, uniformly in $k$. The diagonal factors are bounded since $\Re(z^2)>0$ and $d_n\le C$. In each pair of nodes entering $C_{nn'}(x,y)$, one node is within $\sqrt2/N$ of $x$ (resp.\ $y$) and the other within $2\sqrt2/N$ of $y$ (resp.\ $x$), since the coarse vertices $w$ are within $\sqrt2/N$ of $y_m$ and $|y_m-y|<\sqrt2/m$. If $|x-y|\ge6\sqrt2/N$, the two nodes are at distance at least $|x-y|-3\sqrt2/N\ge|x-y|/2$ and Lemma~\ref{lem:green-bounds} gives $C_{nn'}\le g\log(2/|x-y|)+C$. If $|x-y|<6\sqrt2/N$ and $(n,n')\ne(m,m)$, $C_{nn'}$ is a convex combination of values of $G_N$, so $C_{nn'}\le g\log N+C\le g\log(6\sqrt2/|x-y|)+C$. If $(n,n')=(m,m)$, either $x_m=y_m$, so $|x-y|<\sqrt2/m$ and $C_{mm}\le g\log m+C\le g\log(\sqrt2/|x-y|)+C$, or $|x_m-y_m|\ge1/m$, so $|x-y|\le(1+\sqrt2)|x_m-y_m|$ and $C_{mm}\le g\log\frac{m}{1+m|x_m-y_m|}+C\le g\log\frac{1+\sqrt2}{|x-y|}+C$. The claim follows from $g|z|^2\le s$.
+
+\emph{The bad region.} Let $a=1/10$ and let $B$ be the set of $(x,y)\in D^2$ with $d(x)<N^{-a}$, $d(y)<N^{-a}$ or $|x-y|<N^{-a}$. Since $\sup_x\int_D|x-y|^{-s}dy<\infty$ and $\int_{|x-y|<\epsilon}|x-y|^{-s}dy\le C\epsilon^{2-s}$, the contribution of $B$ is $O(N^{-a}+N^{-a(2-s)})$.
+
+\emph{The good region.} Let $(x,y)\notin B$ and $N$ be so large that $N^{-a}\ge 8\sqrt2/N$. All nodes involved are interior, within $2\sqrt2/N$ of $x$ or $y$, at distance at least $N^{-a}/2$ from $\partial D$ and from each other. By Lemma~\ref{lem:green-asym}, with $E_n(N^{-a}/2)\le CN^{-2+4a}\log N$ and $(N\cdot N^{-a}/2)^{-2}\le CN^{-2+2a}$, and by the increment bounds of Lemma~\ref{lem:regular} with $\delta=N^{-a}/2$, $r=N^{-a}/2$ and displacements at most $2\sqrt2/N$,
+\[
+d_n(x_n)=b(x)+O(N^{-1+a}\log N),\qquad C_{nn'}(x,y)=K(x,y)+O(N^{-1+a}\log N),
+\]
+for $n,n'\in\{N,m\}$, uniformly in $k$; for the interpolated covariances this uses $\sum_w\beta_w=1$, and the symmetry of $K$. Let $\Psi(x,y)=\exp\{\frac12z^2b(x)+\frac12\bar z^2b(y)+|z|^2K(x,y)\}$. Then $|\Psi|\le C|x-y|^{-s}\le CN^{as}$ on the good region by the same reasoning as before, and $|e^{w}-1|\le|w|e^{|w|}$ gives $|I_{nn'}-\Psi|\le CN^{as}N^{-1+a}\log N\le CN^{-1+3a}\log N$. So the integrand is $O(N^{-1+3a}\log N)$ on the good region.
+
+Combining, $\E|M_N-M_m|^2\le C(N^{-a}+N^{-a(2-s)}+N^{-1/2})\le CN^{-a\min(1,2-s)}$ for large $N$, and trivially (Lemma~\ref{lem:second}) for small $N$; take $\eta=\min(1,2-s)/20$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}, except the law in (b)]
+For $N,N'\ge2$, Proposition~\ref{prop:cross} with the common multiple $NN'$ gives $\|M_N(z)-M_{N'}(z)\|_2\le C(N^{-\eta}+N'^{-\eta})$ for $z\in U'$. Let $\rho=\rho_0/4$ and $U=U_\rho(J)$. Cover $\overline U$ by finitely many discs $B(\zeta,\rho_0/2)$ with $\zeta\in J$. For a function $f$ holomorphic on a neighbourhood of $\overline{B(\zeta,\rho_0)}\subset U'$, Cauchy's formula and the Cauchy--Schwarz inequality give $\sup_{B(\zeta,\rho_0/2)}|f^{(k)}|^2\le C_k\int_{|w-\zeta|=\rho_0}|f(w)|^2|dw|$. Applied to $f=M_N-M_{N'}$ and integrated,
+\[
+\E\sup_{z\in U}|M_N^{(k)}(z)-M_{N'}^{(k)}(z)|^2\le C_k(N^{-\eta}+N'^{-\eta})^2 .
+\]
+So $(M_N)$ is Cauchy in $L^2(\Omega;C^k(\overline U))$ for each $k$, and its limit $M$ is a random continuous function on $\overline U$, holomorphic on $U$ as a locally uniform limit of holomorphic functions, measurable with respect to $\xi$, with $\E\sup_U|M_N^{(k)}-M^{(k)}|^2\le C_kN^{-2\eta}$. Put $F(z)=M(z)/(\sqrt{2\pi g}\,z)$; since $1/z$ is smooth and bounded with its derivatives on $\overline U$, the estimate for $F_N-F$ follows by Leibniz's rule. On $J$, $M_N$ is real and nonnegative, hence so is $F$.
+
+For (a): $\E M_N(z)=N^{-2}\sum_xe^{z^2d_N(x)/2}=\int_De^{z^2d_N(x_N)/2}\mathbf 1\{x_N\in\Lambda_N\}dx$. For fixed $x\in D$, $d_N(x_N)\to b(x)$ by Lemma~\ref{lem:green-asym} and continuity of $b$, and $|e^{z^2d_N/2}|\le e^{\Re(z^2)C/2}$; dominated convergence and $\E M_N\to\E M$ give (a).
+\end{proof}
+
+\begin{remark}[Constants]\label{rem:constants}
+At $z=\gamma=\alpha\lambda$, $\gamma\sqrt{2\pi g}=\lambda\sqrt{8\pi}$ and $\gamma^2b(x)/2=2c_0\lambda^2/g+2\lambda^2\log r_D(x)$, so Theorem~\ref{thm:limit}(a) reads $\E F(\gamma)=\frac{e^{2c_0\lambda^2/g}}{\lambda\sqrt{8\pi}}\int_Dr_D(x)^{2\lambda^2}dx$, which is the limit of $\E[\#\{x:h_N(x)\ge a_N\}]/K_N$ in~\cite[Lemma~3.10]{Bis20} at $b=0$ (for admissible $D_N$; by Remark~\ref{rem:admissible} the limit is the same). The identities are checked in \texttt{code/identities.py}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Keep $J$, $\rho_0$, $U'$ and $U=U_{\rho_0/4}(J)$ as in Section~\ref{sec:masses}, and let $t_0=\rho_0/8$, so that $\gamma+it\in U$ for $\gamma\in J$ and $|t|\le t_0$. For $h\in(0,1]$ let $\varphi_h=\mathbf 1_{[0,\infty)}*u_h$, with $u_h$ the uniform density on $[-h,h]$; thus $\varphi_h(s)=\min\{1,\max\{0,(s+h)/(2h)\}\}$ and
+\[
+\varphi_h(s-h)\le\mathbf 1\{s\ge0\}\le\varphi_h(s+h),\qquad s\in\R .
+\]
+Put $m_\pm(z)=e^{\pm hz}\sinh(hz)/(hz)$.
+
+\begin{lemma}[Inversion]\label{lem:inversion}
+Let $\gamma>0$ and $z=\gamma+it$. With $a=\gamma v$,
+\[
+L_N^\pm:=K_N(\gamma)^{-1}\sum_{x\in\Lambda_N}\varphi_h\big(h_N(x)-a\pm h\big)=\sqrt{\frac v{2\pi}}\int_\R e^{-vt^2/2}\,m_\pm(z)\,F_N(z)\,dt,
+\]
+and $L_N^-\le Y_N(\gamma)\le L_N^+$.
+\end{lemma}
+
+\begin{proof}
+For $\Re z=\gamma>0$, integration by parts gives $\int_\R e^{-zs}\varphi_h(s)\,ds=z^{-1}\int e^{-zs}u_h(s)\,ds=\sinh(hz)/(hz^2)$, so the bilateral Laplace transform of $s\mapsto\varphi_h(s\pm h)$ on $\Re z=\gamma$ is $m_\pm(z)/z$. The function $e^{-\gamma s}\varphi_h(s\pm h)$ is continuous and integrable, and its Fourier transform $t\mapsto m_\pm(\gamma+it)/(\gamma+it)$ is integrable, being $O(1/(ht^2))$; by Fourier inversion, $\varphi_h(s\pm h)=\frac1{2\pi}\int_\R e^{zs}m_\pm(z)z^{-1}\,dt$ for every $s$. Put $s=h_N(x)-a$ and sum over $x$. Since $za=\gamma^2v+i\gamma tv$ and $z^2v/2=(\gamma^2-t^2)v/2+i\gamma tv$,
+\[
+\sum_xe^{z(h_N(x)-a)}=N^2e^{-\gamma^2v/2}e^{-vt^2/2}M_N(z),
+\]
+and $K_N(\gamma)=N^2e^{-\gamma^2v/2}(\log N)^{-1/2}$. Since $(\log N)^{1/2}\sqrt{2\pi g}/(2\pi)=\sqrt{v/(2\pi)}$, the formula follows. The sandwich follows from that of the step function.
+\end{proof}
+
+(The lower bound uses $m_-$ and the upper bound $m_+$.)
+
+\begin{lemma}[Large frequencies]\label{lem:highfreq}
+There are $C$ and $\delta>0$ such that for all $N\ge2$, $\gamma\in J$ and $|t|\ge t_0$,
+\[
+\E\big|e^{-vt^2/2}M_N(\gamma+it)\big|^2\le CN^{-2\delta}.
+\]
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:pair} with $\Re(z^2)=\gamma^2-t^2$ and $|z|^2=\gamma^2+t^2$, writing $\bar V=\frac12(G_N(x,x)+G_N(y,y))$ and $G=G_N(x,y)$, each pair contributes at most
+\[
+N^{-4}\exp\big\{(\gamma^2-t^2)(\bar V-v)+(\gamma^2+t^2)G-vt^2\big\}=N^{-4}e^{\gamma^2(\bar V-v)}e^{\gamma^2G}e^{-t^2(\bar V-G)},
+\]
+and $\bar V-G\ge0$ since $G\le\sqrt{G_N(x,x)G_N(y,y)}$. Let $\gamma_-=\min J$, $\gamma_+=\max J$, $s_+=g\gamma_+^2<2$. By Lemma~\ref{lem:green-bounds}, $e^{\gamma^2(\bar V-v)}\le C$ and $e^{\gamma^2G}\le C(N/(1+N|x-y|))^{g\gamma^2}$, and as in Lemma~\ref{lem:second} $N^{-4}\sum_{x,y}e^{\gamma^2G}\le C$. Pairs with $N|x-y|\le\sqrt N$ contribute at most $CN^{-2}\sum_{r\le\sqrt N}(r+1)(N/(1+r))^{g\gamma^2}\le CN^{-(2-s_+)/2}$. For the other pairs $G\le v/2+C$. If $\bar V\le3v/4$ then $e^{\gamma^2(\bar V-v)}\le N^{-g\gamma_-^2/4}$; otherwise $\bar V-G\ge v/4-C$ and $e^{-t^2(\bar V-G)}\le CN^{-gt_0^2/4}$. In both cases the remaining normalized sum of $e^{\gamma^2G}$ is bounded. Take $2\delta=\min\{(2-s_+)/2,\ g\gamma_-^2/4,\ gt_0^2/4\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $k\ge0$. For the finitely many $N$ with $v_N<1$, and in general for $N\le N_0$, the claim holds with a large constant, since $\|Y_N(\gamma)\|_2\le N^2/K_N(\gamma)$ is bounded on $J$ for fixed $N$ and $\E\sup_U|F^{(j)}|^2<\infty$ by Theorem~\ref{thm:limit} and Lemma~\ref{lem:second}. Let $v_N\ge1$ and $h=v^{-k-2}$. Write $A=\sum_{j=0}^k(-1)^jF_N^{(2j)}(\gamma)/(2^jj!\,v^j)$. We show $\|L_N^\pm-A\|_2\le C_kv^{-k-1}$; then $|Y_N-A|\le|L_N^--A|+|L_N^+-A|$ by Lemma~\ref{lem:inversion}, and replacing $F_N^{(2j)}(\gamma)$ by $F^{(2j)}(\gamma)$ costs $O(N^{-\eta})$ in $L^2$ by Theorem~\ref{thm:limit}.
+
+\emph{Large $|t|$.} $|m_\pm(\gamma+it)|\le e^{h\gamma}|\sinh(hz)|/|hz|\le C\min\{1,(h|t|)^{-1}\}$, using $|\sinh(w)|\le\cosh(\Re w)$ and, for $|hz|\le2$, $|\sinh(w)/w|\le\sinh 2/2$. By Minkowski's integral inequality and Lemma~\ref{lem:highfreq},
+\[
+\Big\|\sqrt{\tfrac v{2\pi}}\int_{|t|\ge t_0}e^{-vt^2/2}m_\pm F_N\,dt\Big\|_2\le C\sqrt v\,N^{-\delta}\int_{|t|\ge t_0}\frac{\min\{1,(h|t|)^{-1}\}}{|t|}\,dt\le C\sqrt vN^{-\delta}\big(1+\log\tfrac1{ht_0}\big),
+\]
+which is $O(N^{-\delta/2})$ since $\log(1/h)=(k+2)\log v$.
+
+\emph{Small $|t|$.} For $|t|\le t_0$, $|m_\pm(z)-1|\le Ch$, and $\|F_N(z)\|_2\le C$ on $U$ by Lemma~\ref{lem:second}; replacing $m_\pm$ by $1$ costs $O(h)=O(v^{-k-2})$. By Taylor's formula,
+\[
+F_N(\gamma+it)=\sum_{j=0}^{2k+1}\frac{F_N^{(j)}(\gamma)}{j!}(it)^j+R,\qquad|R|\le\frac{|t|^{2k+2}}{(2k+2)!}\sup_U|F_N^{(2k+2)}|,
+\]
+and $\E\sup_U|F_N^{(2k+2)}|^2\le C_k$ by the Cauchy estimate in the proof of Theorem~\ref{thm:limit} and Lemma~\ref{lem:second}. The odd terms integrate to zero over $[-t_0,t_0]$. For the even terms,
+\[
+\sqrt{\frac v{2\pi}}\int_\R\frac{(it)^{2j}}{(2j)!}e^{-vt^2/2}\,dt=\frac{(-1)^j(2j-1)!!}{(2j)!\,v^j}=\frac{(-1)^j}{2^jj!\,v^j},
+\]
+and restricting to $|t|\le t_0$ changes this by $O(e^{-vt_0^2/4})=O(N^{-gt_0^2/4})$. The remainder contributes $C_k\sqrt{v/2\pi}\int|t|^{2k+2}e^{-vt^2/2}dt=O(v^{-k-1})$ in $L^2$. Collecting the three estimates gives $\|L_N^\pm-A\|_2\le C_kv^{-k-1}$, uniformly in $\gamma\in J$.
+\end{proof}
+
+\begin{remark}[Numerical checks]\label{rem:num-ident}
+The script \texttt{code/identities.py} checks with $30$-digit arithmetic the Gaussian moment coefficients $(-1)^j/(2^jj!v^j)$ for $j\le4$, the derivative formulas used in Sections~\ref{sec:proof} and~\ref{sec:consequences}, and, by numerical Fourier inversion with $h=0.3$, that the transform with $e^{-hz}$ reproduces the lower ramp $\varphi_h(s-h)$ and the one with $e^{+hz}$ the upper ramp $\varphi_h(s+h)$, to within $6\times10^{-5}$ (output in \texttt{data/identities.tsv}).
+\end{remark}
+
+\section{Consequences}\label{sec:consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}(b)]
+Let $\gamma\in J$ and $\lambda=\gamma/\alpha\in(0,1/\sqrt2)$, $a_N=2\sqrt g\,\lambda\log N=\gamma v_N$. The canonical set $N\Lambda_N=\{1,\dots,N-1\}^2$ is not an admissible approximation of $D$ in the sense of~\cite[Definition~1.16]{Bis20}, since its outer vertices are at $\ell^\infty$-distance exactly $1/N$ from $D^c$ after scaling, while~\cite[(1.26)]{Bis20} requires more. The set $D_N=\{2,\dots,N-2\}^2$ is admissible: its scaled points are at distance at least $2/N$ from $D^c$, and it contains every $x$ with $\dist_\infty(x/N,D^c)>\delta$ once $N>2/\delta$. By~\cite[Corollary~2.9]{Bis20} (or~\cite[Corollary~2.2]{BL19}, where $Z^D_\lambda(\overline D)=Z^D_\lambda(D)$ by~\cite[Theorem~2.3(1)]{BL19}),
+\[
+X_N:=K_N(\gamma)^{-1}\#\{x\in D_N:h^{D_N}_x\ge a_N\}\ \xrightarrow{\ \mathrm{law}\ }\ (\alpha\lambda)^{-1}Z^D_\lambda(D).
+\]
+Now $D_N$ is the translate by $(1,1)$ of $\{1,\dots,M-1\}^2$ with $M=N-2$, and the DGFF is translation invariant, so $X_N$ has the law of $A_N\,Y_M(\gamma_N')$, with $\gamma'_N=a_N/v_M=\gamma\log N/\log(N-2)$ and $A_N=K_M(\gamma'_N)/K_N(\gamma)$. Writing $\rho=M/N$ and $w=v_M$, a direct computation gives
+\begin{equation}\label{eq:AN}
+A_N=\rho^2\sqrt{v_N/w}\,\exp\Big\{\frac{g\gamma^2}{2}\,\frac{v_N}{w}\log\rho\Big\},
+\end{equation}
+so $A_N\to1$ and $\gamma'_N\to\gamma$. Apply Theorem~\ref{thm:main} with $k=0$ at scale $M$ on a compact neighbourhood of $\gamma$ in $(0,\sqrt{2/g})$ (Theorem~\ref{thm:limit} for this neighbourhood gives the same $F$ on $J$, since both are $L^2$-limits of $F_N$): $\|Y_M(\gamma'_N)-F(\gamma'_N)\|_2\le C/v_M\to0$, and $\|F(\gamma'_N)-F(\gamma)\|_2\to0$. Hence $A_NY_M(\gamma'_N)\to F(\gamma)$ in $L^2$, and by uniqueness of limits in law $F(\gamma)$ has the law of $(\alpha\lambda)^{-1}Z^D_\lambda(D)$.
+\end{proof}
+
+In particular, by~\cite[Theorem~2.5]{BL19}, $F(\gamma)$ has the law of $(\alpha\lambda)^{-1}c\int_D\psi^D_\lambda\,d\mu^{D,\lambda\alpha}_\infty$, with $c$ as in~\cite[(2.11)]{BL19}. Proposition~\ref{prop:pathwise} turns this into an almost sure identity.
+
+\begin{proof}[Proof of Proposition~\ref{prop:pathwise}]
+Fix $\gamma\in J$, let $\lambda=\gamma/\alpha$ and $\omega(x)=e^{\gamma^2b(x)/2}$ for $x\in D$. Since $q_x\le g\log\sqrt2$ on $\partial D$, the maximum principle gives $b\le c_0+g\log\sqrt2$, so $0<\omega\le C$. By the definition $b(x)=c_0+g\int_{\partial D}\Pi^D(x,dz)\log|x-z|$ and~\cite[(2.10)]{BL19}, with $\gamma^2g/2=2\lambda^2$ and $\gamma^2c_0/2=2c_0\lambda^2/g$,
+\begin{equation}\label{eq:fpsi}
+\omega=e^{2c_0\lambda^2/g}\,\psi^D_\lambda\qquad\text{on }D.
+\end{equation}
+
+\emph{The basis.} We first show that $\bigcup_jS_{2^j}$ is dense in $H$. Let $\chi\in C_c^\infty(D)$ and let $I_N\chi\in S_N$ have nodal values $\chi(x)$, $x\in\Lambda_N$ (and $0$ at the boundary nodes, where $\chi$ vanishes). Each mesh triangle has one horizontal and one vertical leg of length $1/N$, and on it $\partial_1I_N\chi$ is the difference quotient of $\chi$ along the horizontal leg, which equals $\partial_1\chi$ at some point of that leg by the mean value theorem; likewise for $\partial_2$. Since the triangle has diameter $\sqrt2/N$, $|\nabla(I_N\chi-\chi)|\le2\sqrt2\,\|D^2\chi\|_\infty/N$ on it, so $\|I_N\chi-\chi\|_\nabla\le C_\chi/N$. As $C_c^\infty(D)$ is dense in $H$, so is $\bigcup_jS_{2^j}$. Hence the Gram--Schmidt procedure applied successively to bases of $S_2\subset S_4\subset\cdots$ gives an orthonormal basis $(f_k)$ of $H$ as described before the proposition. For $n=n_j$, the partial sum $\sum_{k\le n_j}X_kf_k$ of~\cite[(2.15)]{BL19} is the expansion of Definition~\ref{def:coupling} in an orthonormal basis of $S_{2^j}$, so it equals $h_{2^j}$, and~\cite[(2.16)]{BL19} gives
+\[
+\mu^{D,\gamma}_{n_j}(dx)=\mathbf 1_D(x)\,e^{\gamma h_{2^j}(x)-\gamma^2V_{2^j}(x)/2}\,dx,\qquad V_N(x)=\Var h_N(x).
+\]
+
+\emph{Comparison at scale $N$.} For $N\ge2$ and $x\in D$ let $\Theta_N(x)=\omega(x)e^{\gamma h_N(x)-\gamma^2V_N(x)/2}$, and let $\Phi_N$ be as in the proof of Proposition~\ref{prop:cross} with $z=\gamma$, so that $M_N(\gamma)=\int_D\Phi_N$. We claim
+\begin{equation}\label{eq:theta}
+\E\Big|M_N(\gamma)-\int_D\Theta_N(x)\,dx\Big|^2\le CN^{-a\min(1,2-s)},\qquad a=\tfrac1{10},
+\end{equation}
+with $s$ as in Section~\ref{sec:masses}. The left side is $\int_D\int_D(J_{\Phi\Phi}-J_{\Phi\Theta}-J_{\Theta\Phi}+J_{\Theta\Theta})(x,y)\,dx\,dy$ with $J_{\Phi\Theta}(x,y)=\E[\Phi_N(x)\Theta_N(y)]$ and similarly for the other three, and $J_{\Phi\Phi}=I_{NN}$. Since $h_N$ is affine on mesh triangles, $h_N(y)=\sum_w\beta_w(y)h_N(w)$ over the vertices $w$ of a mesh triangle containing $y$, with barycentric coordinates $\beta_w(y)\ge0$ summing to $1$ and $h_N(w)=0$ for $w\in\partial D$. By the Gaussian formula,
+\[
+\begin{aligned}
+J_{\Phi\Theta}(x,y)&=\exp\Big\{\tfrac12\gamma^2d_N(x_N)+\tfrac12\gamma^2b(y)+\gamma^2\sum_w\beta_w(y)G_N(x_N,w)\Big\}\quad(x_N\in\Lambda_N),\\
+J_{\Theta\Theta}(x,y)&=\exp\Big\{\tfrac12\gamma^2b(x)+\tfrac12\gamma^2b(y)+\gamma^2\sum_{w,w'}\beta_w(x)\beta_{w'}(y)G_N(w,w')\Big\},
+\end{aligned}
+\]
+with $J_{\Phi\Theta}=0$ if $x_N\notin\Lambda_N$ and $G_N(u,u')=0$ if $u$ or $u'$ is a boundary node; $J_{\Theta\Phi}(x,y)=J_{\Phi\Theta}(y,x)$. In every pair of nodes $(u,u')$ entering these sums, $|u-x|\le\sqrt2/N$ and $|u'-y|\le\sqrt2/N$. If $|x-y|\ge4\sqrt2/N$, then $|u-u'|\ge|x-y|/2$ and Lemma~\ref{lem:green-bounds} gives $G_N(u,u')\le g\log(2/|x-y|)+C$; otherwise $G_N(u,u')\le g\log N+C\le g\log(4\sqrt2/|x-y|)+C$. Together with $d_N\le C$, $b\le C$ and $g\gamma^2\le s$, all four kernels are bounded by $C|x-y|^{-s}$, so, exactly as in the proof of Proposition~\ref{prop:cross}, the bad region $B$ contributes $O(N^{-a}+N^{-a(2-s)})$. On the good region, with $N^{-a}\ge8\sqrt2/N$, all nodes involved are interior, within $\sqrt2/N$ of $x$ or $y$, at distance at least $N^{-a}/2$ from $\partial D$ and from each other, and Lemmas~\ref{lem:regular} and~\ref{lem:green-asym} give, as in that proof, $d_N(x_N)=b(x)+O(N^{-1+a}\log N)$ and $G_N(u,u')=K(x,y)+O(N^{-1+a}\log N)$ for every such pair. Since the barycentric weights sum to $1$ there, each of the four kernels equals $\Psi(x,y)+O(N^{-1+3a}\log N)$, with $\Psi$ as in the proof of Proposition~\ref{prop:cross} at $z=\gamma$. Combining as there proves~\eqref{eq:theta} for large $N$; for small $N$ both terms are bounded in $L^2$ by Lemma~\ref{lem:second} and the bound $C|x-y|^{-s}$ for $J_{\Theta\Theta}$.
+
+\emph{Passage to the limit.} By~\eqref{eq:theta} at $N=2^j$ and the proof of Theorem~\ref{thm:limit}, $\int_D\omega\,d\mu^{D,\gamma}_{n_j}=\int_D\Theta_{2^j}\to M(\gamma)$ in $L^2$ as $j\to\infty$. On the other hand, choose simple functions $\omega_\ell=\sum_{i\le i_\ell}t_{\ell,i}\mathbf 1_{A_{\ell,i}}$ with Borel sets $A_{\ell,i}\subset D$ and $\sup_D|\omega-\omega_\ell|\le1/\ell$. By~\cite[(2.17)]{BL19}, almost surely $\mu^{D,\gamma}_n(A_{\ell,i})\to\mu^{D,\gamma}_\infty(A_{\ell,i})$ for all $\ell,i$ and $\mu^{D,\gamma}_n(D)\to\mu^{D,\gamma}_\infty(D)<\infty$. Since $|\int(\omega-\omega_\ell)\,d\mu|\le\mu(D)/\ell$ for $\mu=\mu^{D,\gamma}_n$, $n\le\infty$, it follows that $\int_D\omega\,d\mu^{D,\gamma}_n\to\int_D\omega\,d\mu^{D,\gamma}_\infty$ almost surely. Hence $M(\gamma)=\int_D\omega\,d\mu^{D,\gamma}_\infty$ almost surely, and by~\eqref{eq:fpsi} and $F(\gamma)=M(\gamma)/(\sqrt{2\pi g}\,\gamma)$ with $\gamma=\alpha\lambda$,
+\[
+F(\gamma)=(\alpha\lambda)^{-1}\frac{e^{2c_0\lambda^2/g}}{\sqrt{2\pi g}}\int_D\psi^D_\lambda\,d\mu^{D,\lambda\alpha}_\infty\quad\text{a.s.}
+\]
+
+\emph{The constant.} By Theorem~\ref{thm:limit}(b), $F(\gamma)\ge0$ has the law of $(\alpha\lambda)^{-1}Z^D_\lambda(D)$, so by~\cite[(2.11)]{BL19} with $A=D$, Theorem~\ref{thm:limit}(a) and~\eqref{eq:fpsi},
+\[
+(\alpha\lambda)^{-1}c_{\mathrm{BL}}\int_D\psi^D_\lambda\,dx=\E F(\gamma)=\frac{1}{\sqrt{2\pi g}\,\gamma}\int_De^{\gamma^2b(x)/2}\,dx=(\alpha\lambda)^{-1}\frac{e^{2c_0\lambda^2/g}}{\sqrt{2\pi g}}\int_D\psi^D_\lambda\,dx,
+\]
+where $c_{\mathrm{BL}}$ is the constant of~\cite[(2.11)]{BL19}. As $0<\int_D\psi^D_\lambda<\infty$, $c_{\mathrm{BL}}=e^{2c_0\lambda^2/g}/\sqrt{2\pi g}=c$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:exact}]
+(i) By Theorem~\ref{thm:main} with $k=1$, $\|v(Y_N-F)+\frac12F''\|_2\le C_1/v\to0$.
+
+(ii) Taking expectations in Theorem~\ref{thm:main} with $k=1$ gives the expansion of $\E Y_N$. By Theorem~\ref{thm:limit} the functions $\E F_N$ are holomorphic and converge uniformly on $U$ to $\E F$, and $\E F^{(j)}=(\E F)^{(j)}$; by (a), $\sqrt{2\pi g}\,\E F(z)=\int_D\psi(z;b(x))\,dx$ with $\psi(z;\beta)=e^{z^2\beta/2}/z$. Differentiation under the integral is justified by domination, since $b\le C$ and polynomials in $b$ times $e^{\Re(z^2)b/2}$ are bounded for $b\le C$ when $\Re(z^2)>0$. With $\ell=\log\psi=z^2\beta/2-\log z$ one has $\psi''/\psi=(\ell')^2+\ell''=(z\beta-1/z)^2+\beta+1/z^2=z^2\beta^2-\beta+2/z^2$. At $z=\gamma$ this is a quadratic in $\beta$ with discriminant $1-8<0$; its minimum is $7/(4\gamma^2)>0$. Hence $\E F''(\gamma)>0$, and it is finite.
+
+(iii) The coupling gives $W_2\le\|Y_N-F(\gamma)\|_2\le\frac1{2v}\|F''(\gamma)\|_2+C_1v^{-2}$ and $W_1\le\E|Y_N-F(\gamma)|\le\frac1{2v}\E|F''(\gamma)|+C_1v^{-2}$. Conversely $W_1\ge|\E Y_N-\E F(\gamma)|=\frac1{2v}\E F''(\gamma)+O(v^{-2})$ by (ii), and $W_1\le W_2$ by Jensen's inequality. The law of $F(\gamma)$ is identified in Theorem~\ref{thm:limit}(b).
+
+(iv) Let $f\in C_c^\infty(D)$, $f\ge0$, $f\ne0$, and $t\ge0$. Define $Q_t$ by $dQ_t/d\Pb=\exp\{t\xi(f)-\frac{t^2}2\|f\|_\nabla^2\}$. For $e\in H$, $\E_{Q_t}e^{\xi(e)}=\exp\{\frac12\|e+tf\|^2_\nabla-\frac{t^2}2\|f\|^2_\nabla\}=\exp\{\frac12\|e\|_\nabla^2+t\langle e,f\rangle_\nabla\}$, so under $Q_t$ the process $\xi'(e)=\xi(e)-t\langle e,f\rangle_\nabla$ is isonormal; this is the Cameron--Martin theorem~\cite{CM44} for the isonormal process. Then $h_N=\sum_i\xi'(e_i)e_i+t\Pi_Nf$, where the first term has under $Q_t$ the law of $h_N$ under $\Pb$ and $\Pi_N$ is as in Lemma~\ref{lem:ritz}. Hence
+\[
+\E_{Q_t}F_N(z)=\frac{1}{\sqrt{2\pi g}}N^{-2}\sum_{x\in\Lambda_N}\frac{e^{tz\Pi_Nf(x)+z^2d_N(x)/2}}{z}.
+\]
+Since $dQ_t/d\Pb\in L^2(\Pb)$, Theorem~\ref{thm:limit} gives $\E_{Q_t}\sup_U|F_N''-F''|\to0$, and $\E_{Q_t}F_N''(\gamma)$ is the second derivative of the display at $z=\gamma$. By Lemma~\ref{lem:ritz}, Lemma~\ref{lem:green-asym} and dominated convergence as in part (ii),
+\[
+\sqrt{2\pi g}\,\E_{Q_t}F''(\gamma)=\int_D\frac{e^{t\gamma f(x)+\gamma^2b(x)/2}}{\gamma}\Big[\big(tf(x)+\gamma b(x)-\gamma^{-1}\big)^2+b(x)+\gamma^{-2}\Big]dx=:I(t),
+\]
+where the bracket is $\ell'^2+\ell''$ for $\ell=tzf+z^2b/2-\log z$. Off $\mathrm{supp}\,f$ the integrand does not depend on $t$ and is positive and integrable by (ii). On $\mathrm{supp}\,f$, $|b|\le B$ for some $B$, so the bracket is negative only where $tf(x)<T_0:=\gamma^{-1}+\gamma B+\sqrt B$, and there the integrand is bounded below by $-\gamma^{-1}Be^{\gamma T_0+\gamma^2B/2}$. On the set $\{f\ge\frac12\max f\}$, which has positive area, the integrand tends to $+\infty$ uniformly as $t\to\infty$. Hence $I(t)\to\infty$. If $F''(\gamma)$ were almost surely equal to a constant $c$ under $\Pb$, it would equal $c$ almost surely under every $Q_t\ll\Pb$, and $I(t)=\sqrt{2\pi g}\,c$ for all $t$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:slow}]
+(a) Let $m(\gamma')=\E F(\gamma')$ on a compact interval $J\subset(0,\sqrt{2/g})$ containing $\gamma$ in its interior. By the proof of Corollary~\ref{cor:exact}(ii), $m''=\E F''>0$ on $J$, so $m''\ge c>0$ there. Let $\epsilon_N=\max(r_N,1/v_N)^{1/4}\to0$, choose $\sigma\in\{\pm1\}$ with $\sigma m'(\gamma)\ge0$, and put $\gamma_N=\gamma+\sigma\epsilon_N$. Then $m(\gamma_N)-m(\gamma)\ge c\epsilon_N^2/2$ for large $N$. By Theorem~\ref{thm:main}, $\E Y_N(\gamma_N)=m(\gamma_N)+O(1/v_N)$ uniformly, so
+\[
+W_1\big(Y_N(\gamma_N),F(\gamma)\big)\ge\E Y_N(\gamma_N)-\E F(\gamma)\ge c\epsilon_N^2/2-C/v_N\ge c\epsilon_N^2/4
+\]
+for large $N$, since $\epsilon_N^2\ge v_N^{-1/2}$. Finally $\epsilon_N^2/r_N\ge r_N^{-1/2}\to\infty$.
+
+(b) Let $\delta_N=\max(r_N,1/v_N)^{1/2}$, $M=\min\{N-2,\lfloor N(1-\delta_N)\rfloor\}$ and $D_N=\{2,\dots,M\}^2$. As in the proof of Theorem~\ref{thm:limit}(b), $D_N$ satisfies~\cite[(1.26)]{Bis20}, and it satisfies~\cite[(1.27)]{Bis20} because $\delta_N\to0$. Its count normalized by $K_N(\gamma)$ has the law of $A_NY_M(\gamma'_N)$, with $\gamma_N'=a_N/v_M$ and $A_N$ given by~\eqref{eq:AN} with $\rho=M/N\le1-\delta_N$ and $w=v_M$. Since $\log\rho\ge\log(1-\delta_N-1/N)\ge-3\delta_N$ for large $N$, we have $v_N/w\le1+C\delta_N/v_N$, $|\gamma'_N-\gamma|\le C\delta_N/v_N$, and the exponential factor in~\eqref{eq:AN} is at most $1$; so $A_N\le(1-\delta_N)^2(1+C\delta_N/v_N)\le1-\delta_N$ for large $N$. By Theorem~\ref{thm:main} at scale $M$ and the smoothness of $m$,
+\[
+\E\big[A_NY_M(\gamma'_N)\big]\le(1-\delta_N)\big(m(\gamma)+C\delta_N/v_N+C/v_M\big)\le m(\gamma)-\delta_Nm(\gamma)+C/v_N .
+\]
+By Theorem~\ref{thm:limit}(b) the limit law has mean $m(\gamma)>0$, so $W_1\ge\delta_Nm(\gamma)-C/v_N\ge\delta_Nm(\gamma)/2$ for large $N$, since $v_N\delta_N\ge v_N^{1/2}\to\infty$; and $\delta_N/r_N\ge r_N^{-1/2}\to\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:boundary}
+In (b), $-\frac{d}{d\delta}\log A_N\to2+\frac{g\gamma^2}{2}=2+2\lambda^2$ as $\delta=1-\rho\downarrow0$ and $N\to\infty$; this exponent agrees with the factor $|f'|^{2+2\lambda^2}$ in the conformal covariance of $Z^D_\lambda$~\cite[Theorem~2.4]{BL19} applied to the dilation by $1-\delta$. The derivative is checked in \texttt{code/identities.py}.
+\end{remark}
+
+\begin{remark}[Numerical check of the mean expansion]\label{rem:num-mean}
+For finite $N$ the proof of Theorem~\ref{thm:main} gives $\E Y_N(\gamma)=\E F_N(\gamma)-\E F_N''(\gamma)/(2v)+O(v^{-2})$, and both sides are explicit: $\E Y_N$ is a sum of Gaussian tail probabilities with variances $G_N(x,x)$, and $\E F_N^{(j)}(\gamma)$ is a sum of derivatives of $e^{z^2d_N(x)/2}/z$. The script \texttt{code/mean\_check.py} evaluates both exactly in the sine basis for $N=64,\dots,2048$ and $\lambda\in\{0.3,0.5,0.65\}$ (output in \texttt{data/mean\_check.tsv}). At $\lambda=0.65$ and $N=2048$ one finds $\E Y_N=0.342333$, $\E F_N=0.375766$, $-\E F_N''/(2v)=-0.039209$ and a residual $5.78\times10^{-3}$; the scaled residual $v^2(\E Y_N-\E F_N+\E F_N''/(2v))$ stays bounded for all three values of $\lambda$ ($0.111$ to $0.136$ at $\lambda=0.65$, $0.248$ to $0.328$ at $\lambda=0.5$, $1.73$ to $2.54$ at $\lambda=0.3$) and increases towards the next coefficient $\E F_N''''/8$ ($0.174$, $0.503$ and $6.22$ respectively). Since $v_N<5$ in this range, these computations check the normalization and the coefficients and are not evidence of the asymptotics.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{The range $1/\sqrt2\le\lambda<1$.} Do Theorem~\ref{thm:main} and Corollary~\ref{cor:exact}(i),(ii),(iv) hold for $1/\sqrt2\le\lambda<1$ with $L^2$ replaced by $L^q$ for some $q\in(1,1/\lambda^2)$, and is $W_1$ of exact order $1/\log N$? (For $\lambda\ge1/\sqrt2$ the limit $Z^D_\lambda(D)$ has infinite second moment, so $W_2=\infty$ and no $L^2$ statement can hold, while moments of order $q<1/\lambda^2\le2$ of the chaos mass of compact subsets of $D$ are finite~\cite[Theorem~2.11]{RV14}; in the normalization of~\cite{RV14} the chaos parameter is $\lambda\alpha\sqrt g=2\lambda$. For the second moment: by~\cite[Theorems~2.3(3) and~2.5]{BL19}, $\E\mu^{D,\lambda\alpha}_\infty(dx)=dx$, so the martingale of~\cite[(2.16)--(2.17)]{BL19} along the basis of Proposition~\ref{prop:pathwise} satisfies $\mu_{n_j}(A)=\E[\mu^{D,\lambda\alpha}_\infty(A)\,|\,\xi(f_1),\dots,\xi(f_{n_j})]$ by conditional Fatou, and $\E\mu^{D,\lambda\alpha}_\infty(A)^2\ge\int_A\int_Ae^{(\lambda\alpha)^2\Cov(h_{2^j}(x),h_{2^j}(y))}dx\,dy$, which tends to $\infty$ for compact $A\subset D$ with nonempty interior by Lemma~\ref{lem:green-asym} and Fatou's lemma, since $(\lambda\alpha)^2g=4\lambda^2\ge2$; as $\psi^D_\lambda$ is bounded below on $A$, $\E Z^D_\lambda(D)^2=\infty$.) The proof stops at Lemma~\ref{lem:second}: when $g\gamma^2\ge2$ the near-diagonal pairs make $\E|M_N(\gamma)|^2$ unbounded (of order $N^{g\gamma^2-2}$, or $\log N$ at $g\gamma^2=2$), and both Proposition~\ref{prop:cross} and Lemma~\ref{lem:highfreq} are second-moment computations. The inversion of Section~\ref{sec:proof} itself works in $L^q$ once polynomial $L^q$ bounds for $M_N-M_{kN}$ near $J$ and for $e^{-vt^2/2}M_N(\gamma+it)$ at $|t|\ge t_0$ are available; a natural route is to condition on the field along a grid of mesoscopic lines and replace the second moment by a fractional moment of the conditionally independent box sums, in which case the cross-mesh comparison requires the covariance of the two harmonic interpolations in the coupling.
+
+\item \emph{Other domains and discretizations.} For axis-parallel rectangles with vertices in $N_0^{-1}\Z^2$ and $N\in N_0\mathbb N$ the proofs of Theorems~\ref{thm:limit} and~\ref{thm:main} and of Corollary~\ref{cor:exact} apply verbatim, with $\E^x\tau\le CN^2$ (for the law in Theorem~\ref{thm:limit}(b), use Proposition~\ref{prop:pathwise}, whose proof applies verbatim, together with~\cite[Theorem~2.5]{BL19}, since $c$ in~\cite[(2.11)]{BL19} does not depend on the domain). Let $D$ be a non-convex polygon with axis-parallel sides and vertices in $N_0^{-1}\Z^2$ (e.g.\ an L-shape). Does Theorem~\ref{thm:main} hold? The proof stops at Lemma~\ref{lem:regular}: at a reentrant corner of angle $3\pi/2$ the reflection argument fails and $q_x$ is not $C^4$ (generically not even $C^1$) up to the boundary, so the fourth-order Taylor residual in the proof of Lemma~\ref{lem:green-asym} is not available there. Since Proposition~\ref{prop:cross} needs only a polynomial rate away from the bad region, a neighbourhood of size $N^{-a}$ of the corner can be put into the bad region; what is missing is a polynomial rate for the discrete harmonic extension of $q_y$ near the corner. For curved boundaries the meshes are not nested and the lattice domain is not a union of mesh triangles, so Lemma~\ref{lem:nested} is not available. Proposition~\ref{prop:slow}(b) shows that any such statement has to fix the discretization.
+
+\item \emph{The exact constant and the sign of the correction.} Does $v_N\,W_1\big(Y_N(\gamma),F(\gamma)\big)$ converge, and to what? Corollary~\ref{cor:exact}(iii) only gives the bounds $\frac12\E F''(\gamma)$ and $\frac12\E|F''(\gamma)|$, because the upper bound comes from the coupling. These coincide if $F''(\gamma)\ge0$ almost surely. Is $\Pb(F''(\gamma)<0)>0$? Is the law of $F''(\gamma)$, or of the pair $(F(\gamma),F''(\gamma))$, absolutely continuous? The nondegeneracy argument of Corollary~\ref{cor:exact}(iv) uses only means under Cameron--Martin shifts and gives no information on the sign or the regularity of the law. Is $W_1$ still of exact order $1/\log N$ if $K_N$ is replaced by the exact mean $\E\#\{x:h_N(x)\ge a_N\}/\E F(\gamma)$? With this normalization the means agree exactly, so the lower bound of Corollary~\ref{cor:exact}(iii), which comes from the means, is lost; the coupling still gives the upper bound $O(1/\log N)$, and the leading correction becomes $\frac1{2v_N}\big(F(\gamma)\E F''(\gamma)/\E F(\gamma)-F''(\gamma)\big)$, so a lower bound needs information on the joint law of $(F(\gamma),F''(\gamma))$ beyond first moments.
+
+\item \emph{Point measures.} In the $L^2$ phase the total mass is identified pathwise with the chaos of $\xi$: by Proposition~\ref{prop:pathwise}, $F(\gamma)=(\alpha\lambda)^{-1}c\int_D\psi^D_\lambda\,d\mu^{D,\lambda\alpha}_\infty$ almost surely. Does the expansion extend to the point measures $\eta^D_N$ of~\cite[Theorem~2.1]{BL19} integrated against general test functions $f(x,h)$? For test functions, the inversion of Lemma~\ref{lem:inversion} needs the Laplace transform of $f(x,\cdot)$ on $\Re z=\gamma$ to be integrable, and the coefficients of the expansion then involve derivatives in $z$ of a weighted exponential mass whose cross-mesh convergence (Proposition~\ref{prop:cross}) requires regularity of $f$ in $x$.
+
+\item \emph{Deviations.} Problem~16.2 of~\cite{Bis20} also asks for deviation estimates. For the full box and $0\le b<2(1-\lambda^2)$, determine $\lim_{N\to\infty}(\log N)^{-2}\log\Pb\big(\#\{x\in\Lambda_N:h_N(x)\ge a_N\}\le N^b\big)$, if it exists. Daviaud's bound~\cite[Theorem~1.3, (1.8)]{Dav06} gives $\exp[-c(\log N)^2]$ for the count in a bulk subsquare, and Aïdékon, Hu and Shi~\cite[Theorem~4.1]{AHS19} determined the upward polynomial regime. The expansion of Theorem~\ref{thm:main} is an $L^2$ statement; by Chebyshev's inequality it controls only events of probability at least of order $v_N^{-2k-2}$ for fixed $k$, i.e.\ polylogarithmically small, whereas deviation probabilities are much smaller: downward deviations of the count in the bulk have probability at most $\exp[-c(\log N)^2]$ (Daviaud), and upward deviations decay polynomially (Aïdékon--Hu--Shi); near the boundary of the square the field is cheaper to depress than in the bulk.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:num-fem}, \ref{rem:num-green}, \ref{rem:constants}, \ref{rem:num-ident}, \ref{rem:boundary} and~\ref{rem:num-mean}, which check the finite-element identities, the Green function at the centre of the square, the elementary identities and constants, the boundary exponent, and the exact means at finite $N$, are in the directory \texttt{code/} accompanying this paper, and their outputs are in the directory \texttt{data/}. They use Python~3 with NumPy, SciPy and mpmath.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:limit} and~\ref{thm:main}, Corollary~\ref{cor:exact}, Proposition~\ref{prop:slow} and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the programs of the remarks. No proof assistant was used. The convergence of the normalized level-set size and the identification of its limit are due to Biskup and Louidor~\cite{BL19,Bis20}, the questions answered here in part are due to Biskup~\cite{Bis20} and to Biskup and Louidor~\cite{BL19}, the realization of the DGFF by piecewise linear projection is due to Sheffield~\cite{She07}, the potential kernel asymptotics are in~\cite{Bis20,LL10}, and the deviation results quoted are due to Daviaud~\cite{Dav06} and to Aïdékon, Hu and Shi~\cite{AHS19}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AHS19}
+E.~Aïdékon, Y.~Hu and Z.~Shi,
+\emph{Large deviations for level sets of branching Brownian motion and Gaussian free fields},
+J.\ Math.\ Sci.\ \textbf{238} (2019), no.~4, 348--365; Zap.\ Nauchn.\ Sem.\ POMI \textbf{457} (2017), 12--36. \url{https://doi.org/10.1007/s10958-019-04243-8}. Theorem numbers refer to arXiv:1710.00348v2.
+
+\bibitem{Bis20}
+M.~Biskup,
+\emph{Extrema of the two-dimensional discrete Gaussian free field},
+in: M.~Barlow and G.~Slade (eds.), Random Graphs, Phase Transitions, and the Gaussian Free Field, Springer Proc.\ Math.\ Stat.\ \textbf{304}, Springer, Cham, 2020, 163--407. \url{https://doi.org/10.1007/978-3-030-32011-9_3}. Numbering refers to arXiv:1712.09972v4.
+
+\bibitem{BL19}
+M.~Biskup and O.~Louidor,
+\emph{On intermediate level sets of two-dimensional discrete Gaussian free field},
+Ann.\ Inst.\ Henri Poincaré Probab.\ Stat.\ \textbf{55} (2019), no.~4, 1948--1987. \url{https://doi.org/10.1214/18-AIHP939}. Numbering refers to arXiv:1612.01424v1.
+
+\bibitem{CM44}
+R.~H.~Cameron and W.~T.~Martin,
+\emph{Transformations of Wiener integrals under translations},
+Ann.\ of Math.\ (2) \textbf{45} (1944), 386--396. \url{https://doi.org/10.2307/1969276}
+
+\bibitem{Dav06}
+O.~Daviaud,
+\emph{Extremes of the discrete two-dimensional Gaussian free field},
+Ann.\ Probab.\ \textbf{34} (2006), no.~3, 962--986. \url{https://doi.org/10.1214/009117906000000061}
+
+\bibitem{Ess45}
+C.-G.~Esseen,
+\emph{Fourier analysis of distribution functions. A mathematical study of the Laplace--Gaussian law},
+Acta Math.\ \textbf{77} (1945), 1--125. \url{https://doi.org/10.1007/BF02392223}
+
+\bibitem{JLW24}
+J.~Junnila, G.~Lambert and C.~Webb,
+\emph{Multiplicative chaos measures from thick points of log-correlated fields},
+Comm.\ Pure Appl.\ Math.\ \textbf{77} (2024), no.~11, 4212--4286. \url{https://doi.org/10.1002/cpa.22205}
+
+\bibitem{Lac22}
+H.~Lacoin,
+\emph{A universality result for subcritical complex Gaussian multiplicative chaos},
+Ann.\ Appl.\ Probab.\ \textbf{32} (2022), no.~1, 269--293. \url{https://doi.org/10.1214/21-AAP1677}. arXiv:2003.14024.
+
+\bibitem{LRV15}
+H.~Lacoin, R.~Rhodes and V.~Vargas,
+\emph{Complex Gaussian multiplicative chaos},
+Comm.\ Math.\ Phys.\ \textbf{337} (2015), no.~2, 569--632. \url{https://doi.org/10.1007/s00220-015-2362-4}. arXiv:1307.6117.
+
+\bibitem{LL10}
+G.~F.~Lawler and V.~Limic,
+\emph{Random Walk: A Modern Introduction},
+Cambridge Stud.\ Adv.\ Math.\ \textbf{123}, Cambridge University Press, 2010. \url{https://doi.org/10.1017/CBO9780511750854}
+
+\bibitem{RV14}
+R.~Rhodes and V.~Vargas,
+\emph{Gaussian multiplicative chaos and applications: a review},
+Probab.\ Surv.\ \textbf{11} (2014), 315--392. \url{https://doi.org/10.1214/13-PS218}. Theorem numbers refer to arXiv:1305.6221v1.
+
+\bibitem{Sha16}
+A.~Shamov,
+\emph{On Gaussian multiplicative chaos},
+J.\ Funct.\ Anal.\ \textbf{270} (2016), no.~9, 3224--3261. \url{https://doi.org/10.1016/j.jfa.2016.03.001}. Numbering refers to arXiv:1407.4418v4.
+
+\bibitem{She07}
+S.~Sheffield,
+\emph{Gaussian free fields for mathematicians},
+Probab.\ Theory Related Fields \textbf{139} (2007), 521--541. \url{https://doi.org/10.1007/s00440-006-0050-1}. Section numbers refer to arXiv:math/0312099.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
